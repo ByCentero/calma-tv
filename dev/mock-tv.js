@@ -10,7 +10,7 @@ const path = require('path');
 const { WebSocketServer } = require('ws');
 
 const ROOT = path.resolve(__dirname, '..');
-const OWN = 'gh/MANDABAL/calma-tv';
+const OWN = 'gh/ByCentero/calma-tv';
 const log = [];
 const config = { apiDown: false, apiDelay: 0, wsDelay: 0, postFail: [], sdbDown: false, visible: [] };
 
@@ -37,7 +37,7 @@ const MODULES = [
     appPath: 'https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube',
     keys: ['MediaPlayPause'], moduleType: 'npm', packageType: 'mods',
     description: 'TizenTube is an ad-free and sponsor-free solution.', serviceFile: 'dist/service.js', mainFile: 'dist/userScript.js' },
-  { fullName: OWN, appName: 'Calma', version: '1.0.0', name: 'MANDABAL/calma-tv',
+  { fullName: OWN, appName: 'Calma', version: '1.0.0', name: 'ByCentero/calma-tv',
     appPath: 'http://127.0.0.1:8081/module/' + encodeURIComponent(OWN) + '/app/index.html',
     keys: [], moduleType: 'gh', packageType: 'app', description: 'Inicio limpio', serviceFile: 'service/service.js' },
   { fullName: 'npm/no-existe', appName: 'Unknown Module', name: 'no-existe', appPath: '', keys: [], moduleType: 'npm', packageType: 'app' }

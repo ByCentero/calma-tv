@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const acorn = require('acorn');
 
-const OWN = 'gh/MANDABAL/calma-tv';
+const OWN = 'gh/ByCentero/calma-tv';
 const URL = 'http://127.0.0.1:8081/module/' + encodeURIComponent(OWN) + '/app/index.html';
 const SHOTS = process.argv[2] || path.join(__dirname, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });

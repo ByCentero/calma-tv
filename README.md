@@ -32,7 +32,7 @@ Necesitas TizenBrew funcionando en la tele.
 
 1. Abre TizenBrew y pulsa el **botón verde** para abrir el gestor de módulos.
 2. Elige **Añadir módulo GitHub**.
-3. Escribe `MANDABAL/calma-tv` y acepta.
+3. Escribe `ByCentero/calma-tv` y acepta.
 4. Calma aparece en la lista de TizenBrew. Ábrela.
 
 ## Uso con el mando
@@ -92,5 +92,5 @@ npm install
 node mock-tv.js        # tele simulada: API de Samsung + servicio de TizenBrew
 node test.js           # 107 comprobaciones con Chromium + capturas en dev/shots/
 ```
-Abre `http://127.0.0.1:8081/module/gh%2FMANDABAL%2Fcalma-tv/app/index.html` en el navegador
+Abre `http://127.0.0.1:8081/module/gh%2FByCentero%2Fcalma-tv/app/index.html` en el navegador
 para verlo (teclas 1-4 = botones de colores, Esc = Atrás).
