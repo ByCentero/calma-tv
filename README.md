@@ -1,6 +1,15 @@
+<div align="center">
+
 # Calma
 
-Inicio limpio para teles Samsung (Tizen): solo tus apps, sin anuncios ni recomendaciones.
+**Un inicio limpio para teles Samsung: tus apps, sin anuncios ni recomendaciones.**
+
+[Instalar](#instalar) · [Uso con el mando](#uso-con-el-mando) · [Cómo funciona](docs/como-funciona.md) · [Avisar de un fallo](https://github.com/ByCentero/calma-tv/issues)
+
+![Pantalla de inicio de Calma, con las apps sobre un paisaje](docs/inicio.jpg)
+
+</div>
+
 Inspirado en la idea de CleanYourTV (que es para Android TV), hecho desde cero para Tizen
 como módulo de [TizenBrew](https://github.com/reisxd/TizenBrew).
 
@@ -25,6 +34,8 @@ como módulo de [TizenBrew](https://github.com/reisxd/TizenBrew).
 - Opción para que **TizenBrew abra Calma directamente**.
 - Guía de **privacidad** de la tele (cómo apagar el ACR y los anuncios por intereses).
 - Un solo archivo, sin librerías, compatible con el navegador de Tizen 6 (2021).
+
+![Centro de control de Calma](docs/control.jpg)
 
 ## Instalar
 
@@ -62,27 +73,8 @@ Necesitas TizenBrew funcionando en la tele.
 
 ## Cómo funciona
 
-- Las apps se detectan con la API local de la tele (`127.0.0.1:8001/api/v2/applications/<id>`)
-  y se abren con el **servicio de Calma** (`service/service.js`), que TizenBrew arranca al abrir Calma:
-  escucha en `127.0.0.1:8093` y abre las apps por el puente sdb interno de la tele (`0 was_execute`),
-  porque la página de un módulo no tiene la API de Tizen y la API REST rechaza (401) las órdenes
-  que salen de la propia tele. Planes B y C: la API REST y `tizen.application.launch`.
-- **Ajustes → Diagnóstico** muestra qué vía funciona y por qué falló el último intento.
-- No hay «abrir Calma al encender la tele»: se quitó en 1.3.2. Al abrirse, TizenBrew se cierra
-  y se relanza en modo depuración, y relanzarlo desde fuera en ese momento lo dejaba en bucle.
-  El servicio de Calma nunca abre TizenBrew.
-- **Lo más parecido a arrancar al encender, sin tocar la tele**: en la tele, General y
-  privacidad → Opciones de pantalla de inicio → **Ejecución automática de la última app = Sí**
-  y **Empezar con Smart Hub = No**. Deja TizenBrew (con Calma) como lo último abierto antes de
-  apagar; al encender, la tele vuelve a esa app. Es un ajuste de Samsung, reversible, y
-  depende del modelo. Reemplazar el botón Home de verdad exige reescribir claves del sistema
-  de la tele (vía un fallo de `appinstall` + un binario nativo por firmware, estilo CleanFrame):
-  no se intenta aquí, porque en esta tele el modo desarrollador apunta a `127.0.0.1` (sin sdb
-  desde el portátil) y dejaría el Home de toda la casa dependiendo de TizenBrew, que ya falla a veces.
-- Arranque instantáneo: se pinta con las apps de la última vez y se actualiza por detrás.
-  Sin desenfoques de fondo (`backdrop-filter`), que son muy caros en el procesador de la tele.
-- Los módulos de TizenBrew (como TizenTube) se abren con el websocket del servicio de TizenBrew
-  (`ws://127.0.0.1:8081`), igual que hace el propio menú de TizenBrew.
+Calma detecta las apps con la API local de la tele y las abre con un servicio propio que arranca TizenBrew.
+Los detalles, y por qué no puede abrirse al encender la tele, en [docs/como-funciona.md](docs/como-funciona.md).
 
 ## Desarrollo
 
@@ -94,3 +86,8 @@ node test.js           # 107 comprobaciones con Chromium + capturas en dev/shots
 ```
 Abre `http://127.0.0.1:8081/module/gh%2FByCentero%2Fcalma-tv/app/index.html` en el navegador
 para verlo (teclas 1-4 = botones de colores, Esc = Atrás).
+
+## Créditos
+
+Paisajes de Wikimedia Commons, CC BY-SA ([autores](app/bg/CREDITOS.md)). Logos de [Simple Icons](https://simpleicons.org).
+Las marcas son de sus dueños y solo identifican cada app. Calma no tiene relación con Samsung.
